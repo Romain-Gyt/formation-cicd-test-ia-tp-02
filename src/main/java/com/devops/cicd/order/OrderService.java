@@ -1,24 +1,35 @@
 package com.devops.cicd.order;
 
-/**
- * Service de calcul du montant total d’une commande.
- *
- * Règles métier :
- * 1) Valider la commande
- * 2) Calculer le sous-total : quantity * unitPrice
- * 3) Si le sous-total >= 100 €, appliquer une remise de 5 %
- * 4) Si la commande est prioritaire, ajouter 9.99 € de frais
- * 5) Arrondir le total final à 2 décimales
- *
- * TODO :
- * - implémenter la méthode computeTotal
- */
 public class OrderService {
 
     public static final double PRIORITY_FEE = 9.99;
 
+    /**
+     * Ordre des opérations (SPEC_ORDER.md) :
+     * 1) validation
+     * 2) subtotal = quantity * unitPrice
+     * 3) remise 5% si subtotal >= 100
+     * 4) frais priorité si priority = true
+     * 5) arrondi à 2 décimales (à la fin)
+     */
     public double computeTotal(Order order) {
-        // TODO: implémenter le calcul du total
-        return 0.0;
+        OrderValidator.validate(order);
+
+        double subtotal = order.getQuantity() * order.getUnitPrice();
+
+        double total = subtotal;
+        if (subtotal >= 100.0) {
+            total = subtotal * 0.95;
+        }
+
+        if (order.isPriority()) {
+            total += PRIORITY_FEE;
+        }
+
+        return round2(total);
+    }
+
+    private double round2(double value) {
+        return Math.round(value * 100.0) / 100.0;
     }
 }
