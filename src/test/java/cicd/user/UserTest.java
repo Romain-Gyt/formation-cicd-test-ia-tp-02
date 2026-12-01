@@ -1,9 +1,8 @@
-package cicd.user;
+package com.devops.cicd.user;
 
-import com.devops.cicd.user.Role;
-import com.devops.cicd.user.User;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.NullSource;
 import org.junit.jupiter.params.provider.ValueSource;
 
 import static org.junit.jupiter.api.Assertions.*;
@@ -20,8 +19,8 @@ class UserTest {
     }
 
     @Test
-    void should_not_modify_password() {
-        String pwd = "Abcd123!"; // pas de trim, stocké tel quel
+    void should_not_modify_or_trim_password() {
+        String pwd = " Abcd123! "; // espaces volontaires pour vérifier l'absence de trim()
         User user = new User("alice@test.com", pwd, Role.USER);
         assertEquals(pwd, user.getPassword());
     }
@@ -39,8 +38,9 @@ class UserTest {
     // Email validation
     // --------------------
     @ParameterizedTest
+    @NullSource
     @ValueSource(strings = {
-            "", "   ", "alice", "alice@", "@test.com", "alice@test", "alice@@test.com"
+            "", "   ", "alice", "alice@", "@test.com", "alice@test", "alice@@test.com", "alice.smith@domain"
     })
     void should_reject_invalid_emails(String email) {
         IllegalArgumentException ex = assertThrows(
@@ -83,9 +83,9 @@ class UserTest {
 
     @ParameterizedTest
     @ValueSource(strings = {
-            "abcdefg!",    // pas de majuscule + pas de chiffre
+            "abcdefg1!",   // pas de majuscule
             "ABCDEFG1!",   // pas de minuscule
-            "Abcdefgh",    // pas de chiffre + pas spécial
+            "Abcdefg!",    // pas de chiffre
             "Abcdefg1",    // pas spécial
             "Ab1!"         // trop court
     })
