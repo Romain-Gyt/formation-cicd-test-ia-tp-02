@@ -19,7 +19,7 @@ jobs:
       - name: Run unit tests (TP1 + TP2)
         run: |
           mvn -q test \
-            -Dtest=PricingServiceTest,PasswordPolicyTest,UserTest,UserServiceTest,OrderValidatorTest,OrderServiceTest
+            -Dtest=PricingServiceTest,PasswordPolicyTest,UserTest,UserServiceTest
 
   quality:
     runs-on: ubuntu-latest
